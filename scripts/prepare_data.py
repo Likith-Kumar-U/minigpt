@@ -26,6 +26,8 @@ def main() -> None:
     p.add_argument("--vocab_size", type=int, default=4096)
     p.add_argument("--out_dir", default="data")
     p.add_argument("--tokenizer_path", default="artifacts/tokenizer.json")
+    p.add_argument("--reuse_tokenizer", action="store_true",
+                   help="use the existing tokenizer file instead of training a new one")
     args = p.parse_args()
 
     print(f"Loading {args.max_stories} training stories...")
@@ -33,8 +35,11 @@ def main() -> None:
     print(f"Loading {args.val_stories} validation stories...")
     val = take_stories("validation", args.val_stories)
 
-    print("Training tokenizer...")
-    train_tokenizer(train, vocab_size=args.vocab_size, save_path=args.tokenizer_path)
+    if args.reuse_tokenizer and Path(args.tokenizer_path).exists():
+        print(f"Reusing the existing tokenizer at {args.tokenizer_path}")
+    else:
+        print("Training tokenizer...")
+        train_tokenizer(train, vocab_size=args.vocab_size, save_path=args.tokenizer_path)
     tok = MiniTokenizer(args.tokenizer_path)
 
     out = Path(args.out_dir)

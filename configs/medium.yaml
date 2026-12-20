@@ -1,0 +1,19 @@
+# Scaling study, largest size (about 27.4M parameters). Training settings match small.yaml exactly.
+model:
+  block_size: 256
+  n_layer: 8
+  n_head: 8
+  n_embd: 512
+  dropout: 0.0
+train:
+  out_dir: results/medium
+  batch_size: 32
+  max_steps: 5000
+  eval_interval: 250
+  eval_iters: 50
+  log_interval: 50
+  learning_rate: 0.0006
+  min_lr: 0.00006
+  warmup_steps: 200
+  weight_decay: 0.1
+  grad_clip: 1.0
