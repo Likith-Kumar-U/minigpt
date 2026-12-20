@@ -225,3 +225,4 @@ data/
 *.bin
 .venv/
 __pycache__/
+*.pt

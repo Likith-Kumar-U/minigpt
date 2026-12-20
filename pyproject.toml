@@ -9,7 +9,7 @@ description = "A GPT language model built from scratch in PyTorch, with LoRA fin
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["numpy", "tokenizers>=0.20,<1.0", "datasets", "tqdm", "torch"]
+dependencies = ["numpy", "tokenizers>=0.20,<1.0", "datasets", "tqdm", "torch", "pyyaml", "matplotlib"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
